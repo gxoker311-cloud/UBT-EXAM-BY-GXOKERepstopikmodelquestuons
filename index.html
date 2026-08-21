@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Gxoker UBT Exam Elite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', 'Pyidaungsu', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        /* ☢️ Nuclear Cyan Glow Background */
+        body { 
+            background: radial-gradient(circle at 50% 30%, #082f49 0%, #031320 60%, #01080e 100%); 
+            color: #1e293b; 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 12px; 
+            user-select: none; 
+        }
+
+        /* ☢️ Nuclear Glowing Card */
+        .ubt-card { 
+            background: #ffffff; 
+            border-radius: 24px; 
+            width: 100%; 
+            max-width: 440px; 
+            border: 2px solid #00f2fe;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.35), 0 20px 50px rgba(0, 0, 0, 0.8); 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+        }
+
+        .header-banner img { width: 100%; height: auto; display: block; }
+        .title-container { padding: 16px 20px 8px 20px; text-align: center; }
+        .title-text { font-size: 0.95rem; font-weight: 800; line-height: 1.5; color: #0f172a; }
+
+        #welcome-screen, #exam-ui, #result-screen, #review-screen { width: 100%; display: none; }
+        #welcome-screen { display: block; }
+
+        /* ⚡ Cyber Neon Animation */
+        .neon-box-wrap { 
+            position: relative; 
+            border-radius: 16px; 
+            padding: 2px; 
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #00c6ff, #0072ff); 
+            background-size: 300% 300%; 
+            animation: neonGradient 4s ease infinite; 
+            margin-bottom: 12px; 
+        }
+        @keyframes neonGradient { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+
+        .input-group { padding: 8px 20px 15px 20px; }
+        .info-label { font-size: 0.72rem; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .name-input { width: 100%; padding: 13px; border: none; border-radius: 14px; font-size: 0.95rem; font-weight: 700; color: #0f172a; outline: none; text-align: center; background: #ffffff; }
+
+        .action-container { padding: 0 20px 20px 20px; }
+        .btn-neon { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #0f172a; color: #ffffff; font-size: 0.95rem; font-weight: 800; cursor: pointer; outline: none; display: flex; justify-content: center; align-items: center; transition: transform 0.1s ease; }
+        .btn-neon:active { transform: scale(0.98); }
+
+        /* Exam UI */
+        #exam-ui { padding: 18px; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 12px; margin-bottom: 10px; font-size: 11px; font-weight: 800; }
+        .progress-box { width: 100%; height: 5px; background: #e2e8f0; border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 100%; background: #10b981; transition: width 1s linear, background 0.3s; }
+        .q-palette { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .q-dot { width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; cursor: pointer; background: #fff; color: #64748b; }
+        .q-dot.active { border-color: #2563eb; background: #2563eb; color: white; }
+        .q-dot.done { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+        .q-text { font-size: 13.5px; font-weight: 700; margin-bottom: 12px; line-height: 1.6; background: #f8fafc; padding: 14px; border-radius: 14px; border: 1px solid #e2e8f0; white-space: pre-line; color: #0f172a; }
+        .answer-zone { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+        .opt-item { background: #fff; border: 1.5px solid #e2e8f0; padding: 12px 14px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; font-size: 12.5px; font-weight: 700; transition: all 0.15s ease; }
+        .opt-item:hover { border-color: #94a3b8; background: #f8fafc; }
+        .opt-item.active { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; font-weight: 800; }
+        .opt-num { width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 11px; flex-shrink: 0; }
+        .nav-controls { display: flex; gap: 8px; margin-bottom: 10px; }
+        .btn-nav { flex: 1; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .btn-submit { background: #0f172a; color: white; border: none; padding: 13px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; width: 100%; }
+
+        /* Result Screen */
+        .result-main { padding: 4px 20px 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .student-name { font-size: 1.2rem; font-weight: 900; color: #0f172a; line-height: 1.2; margin-bottom: 8px; }
+        .score-box { background: #ffffff; border: 2px solid #e2e8f0; padding: 8px 18px; border-radius: 14px; display: inline-block; text-align: center; }
+        .score-display { font-size: 2.1rem; font-weight: 900; color: #2563eb; line-height: 1; }
+        .photo-box { width: 85px; height: 100px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; }
+        .photo-box img { width: 100%; height: 100%; object-fit: contain; }
+        .sub-scores-panel { margin: 0 20px 14px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .sub-card { background: #f8fafc; border-radius: 12px; padding: 10px; border: 1px solid #e2e8f0; text-align: center; }
+        .sub-label { font-size: 0.7rem; font-weight: 700; color: #64748b; margin-bottom: 2px; }
+        .sub-value { font-size: 1rem; font-weight: 800; color: #0f172a; }
+        
+        .stamp-wrap { text-align: center; margin: 5px 0 15px 0; height: 42px; }
+        .stamp-badge { display: inline-block; font-size: 1.05rem; font-weight: 900; padding: 6px 24px; border-radius: 8px; border: 3px solid; letter-spacing: 1px; opacity: 0; transform: scale(3) rotate(-12deg); }
+        .stamp-badge.pass { color: #16a34a; border-color: #16a34a; }
+        .stamp-badge.fail { color: #dc2626; border-color: #dc2626; }
+        .stamp-animate { animation: stampDrop 0.4s cubic-bezier(0.6, 0.04, 0.98, 0.335) forwards; animation-delay: 0.8s; }
+        @keyframes stampDrop { 0% { opacity: 0; transform: scale(3) rotate(-12deg); } 70% { opacity: 1; transform: scale(0.95) rotate(-6deg); } 100% { opacity: 1; transform: scale(1) rotate(-6deg); } }
+
+        /* Review Screen */
+        #review-screen { padding: 18px; max-height: 85vh; overflow-y: auto; }
+        .review-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .review-q-title { font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; white-space: pre-line; line-height: 1.5; }
+        .review-opt { padding: 7px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; background: #fff; }
+        .review-opt.correct-ans { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+        .review-opt.wrong-user-ans { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+        .tag-badge { font-size: 9px; padding: 2px 5px; border-radius: 4px; font-weight: 800; }
+        .tag-correct { background: #22c55e; color: #fff; }
+        .tag-wrong { background: #ef4444; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="ubt-card">
+        <!-- 🚪 Step 1: Login Screen -->
+        <div id="welcome-screen">
+            <div class="header-banner">
+                <img src="https://i.imgur.com/fq28vPm.jpeg" alt="Gxoker Banner">
+            </div>
+            <div class="title-container">
+                <div class="title-text">Created By Gxoker စနစ်သစ် UBT<br>မေးခွန်းအတန်း အစမ်း စာမေးပွဲ</div>
+            </div>
+
+            <div class="input-group">
+                <div class="info-label">နာမည် / Student Name</div>
+                <div class="neon-box-wrap">
+                    <input type="text" id="username-field" class="name-input" placeholder="သင့်နာမည်ကို ရိုက်ထည့်ပါ..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="action-container">
+                <div class="neon-box-wrap">
+                    <button class="btn-neon" onclick="startExam()">စာမေးပွဲစတင်ဖြေဆိုမည်</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📱 Step 2: Live Exam Screen -->
+        <div id="exam-ui">
+            <div class="top-bar">
+                <div id="q-progress">READING (1/10)</div>
+                <div id="timer">10:00</div>
+            </div>
+            <div class="progress-box">
+                <div class="progress-fill" id="p-bar"></div>
+            </div>
+            <div class="q-palette" id="palette"></div>
+            <div class="q-text" id="q-text">Loading...</div>
+            <div class="answer-zone" id="ans-list"></div>
+            <div class="nav-controls">
+                <button class="btn-nav" onclick="prevQ()">‹ ရှေ့သို့</button>
+                <button class="btn-nav" onclick="nextQ()">နောက်သို့ ›</button>
+            </div>
+            <button class="btn-submit" onclick="finish()">SUBMIT (အဖြေတင်သွင်းမည်)</button>
+        </div>
+
+        <!-- 🏆 Step 3: Result Screen -->
+        <div id="result-screen">
+            <div class="header-banner">
+                <img src="https://i.imgur.com/fq28vPm.jpeg" alt="Gxoker Banner">
+            </div>
+            <div class="title-container">
+                <div class="title-text">Created By Gxoker စနစ်သစ် UBT<br>စာမေးပွဲ ရလဒ်စာရွက်</div>
+            </div>
+            <div class="result-main">
+                <div class="info-pane">
+                    <div class="info-label">နာမည် / STUDENT NAME</div>
+                    <div class="student-name" id="res-name">-</div>
+                    
+                    <div class="info-label">ရရှိအမှတ် / TOTAL SCORE</div>
+                    <div class="score-box">
+                        <div class="score-display" id="res-score">0/100</div>
+                    </div>
+                </div>
+                <div class="photo-pane">
+                    <div class="photo-box">
+                        <img src="https://i.imgur.com/sqGFBFw.jpeg" alt="HRDK Icon">
+                    </div>
+                </div>
+            </div>
+            <div class="sub-scores-panel">
+                <div class="sub-card">
+                    <div class="sub-label">အမှန်အရေအတွက် (Accuracy)</div>
+                    <div class="sub-value" id="acc-score">0 / 10</div>
+                </div>
+                <div class="sub-card">
+                    <div class="sub-label">ကြာမြင့်ချိန် (Time)</div>
+                    <div class="sub-value" id="time-taken">00:00</div>
+                </div>
+            </div>
+            <div class="stamp-wrap">
+                <div class="stamp-badge" id="res-badge">PASSED</div>
+            </div>
+
+            <div class="action-container" style="display:flex; gap:8px; padding-bottom:15px;">
+                <div class="neon-box-wrap" style="flex:1; margin-bottom:0;">
+                    <button class="btn-neon" style="font-size:12px; padding:11px;" onclick="showReview()">အဖြေမှန်တိုက်ရန်</button>
+                </div>
+                <div class="neon-box-wrap" style="flex:1; margin-bottom:0;">
+                    <button class="btn-neon" style="font-size:12px; padding:11px;" onclick="location.reload()">ပြန်ဖြေရန်</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📝 Step 4: Review Screen -->
+        <div id="review-screen">
+            <div class="title-container">
+                <div class="title-text">အဖြေမှန် စစ်ဆေးခြင်း</div>
+            </div>
+            <div id="review-content"></div>
+            <div class="action-container" style="padding:10px 0 0 0;">
+                <button class="btn-submit" onclick="closeReview()">ရလဒ်စာရွက်သို့ ပြန်သွားမည်</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const data = [
+        {
+            q: "1. 음력 8월 15일로 햅쌀로 송편을 빚고 차례를 지내며 조상의 은혜에 감사하는 한국의 대표적인 명절입니다.",
+            a: ["설날", "추석", "정월 대보름", "한식"],
+            c: 1
+        },
+        {
+            q: "2. 기본급과 각종 수당을 합친 총금액에서 소득세와 4대 보험료 등을 뺀 후 실제로 근로자의 통장에 입금되는 돈입니다.",
+            a: ["총액", "시급", "공제액", "실수령액"],
+            c: 3
+        },
+        {
+            q: "3. 컴퓨터 프로그램을 통해 가상의 3차원 도면을 바탕으로 플라스틱이나 금속 가루를 층층이 쌓아 입체 물품을 제작하는 기술입니다.",
+            a: ["사출 성형", "3D 프린팅", "CNC 밀링", "프레스 가공"],
+            c: 1
+        },
+        {
+            q: "4. 외국인 근로자의 고용 및 체류 지원, 직무 교육, 한국어 교육, 고용허가제 관련 민원 상담 업무를 총괄하는 공공기관입니다.",
+            a: ["출입국관리사무소", "근로복지공단", "한국산업인력공단(HRD)", "주민센터"],
+            c: 2
+        },
+        {
+            q: "5. 작업장 내 오염된 공기나 유해 물질을 장기간 흡입하여 폐조직에 먼지가 쌓이고 굳어지는 직업성 호흡기 질환입니다.",
+            a: ["진폐증", "피부염", "난청", "동상"],
+            c: 0
+        },
+        {
+            q: "6. 고인의 명복을 빌기 위해 장례식장에 방문할 때 유가족을 위로하는 마음을 담아 전달하는 조의금입니다.",
+            a: ["축의금", "부의금", "전세금", "위로금"],
+            c: 1
+        },
+        {
+            q: "7. 새 집으로 이사한 후 친척이나 직장 동료들을 초대하여 음식을 대접하고 휴지나 세제를 선물로 받는 한국의 풍습입니다.",
+            a: ["돌잔치", "집들이", "송년회", "환갑잔치"],
+            c: 1
+        },
+        {
+            q: "8. 1주일 동안 정해진 근무 일수를 결근 없이 모두 출근했을 때 하루치 일당을 유급으로 추가 지급하는 수당입니다.",
+            a: ["연장근로수당", "야간근로수당", "주휴수당", "휴일근로수당"],
+            c: 2
+        },
+        {
+            q: "9. 공장 자동화 라인에서 사람 대신 반복적인 조립이나 운반, 정밀 용접 작업을 수행하는 첨단 산업 기계입니다.",
+            a: ["지게차", "산업용 로봇", "컨베이어 벨트", "호이스트"],
+            c: 1
+        },
+        {
+            q: "10. 고온의 밀폐된 작업 환경에서 과도한 땀 배출과 체온 조절 장애로 인해 발생하는 급성 온열 질환입니다.",
+            a: ["저체온증", "파상풍", "요통", "열사병"],
+            c: 3
+        }
+    ];
+
+    let currentIndex = 0;
+    let userAns = Array(data.length).fill(null);
+    let studentName = "";
+    let totalSeconds = 10 * 60;
+    let initialSeconds = totalSeconds;
+    let timerInterval = null;
+
+    function startExam() {
+        const nameInput = document.getElementById("username-field").value.trim();
+        if (!nameInput) {
+            alert("ကျေးဇူးပြု၍ နာမည်ထည့်သွင်းပေးပါ။");
+            return;
+        }
+        studentName = nameInput;
+
+        document.getElementById("welcome-screen").style.display = "none";
+        document.getElementById("exam-ui").style.display = "block";
+        
+        renderPalette();
+        loadQuestion(0);
+        startTimer();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            totalSeconds--;
+            let mins = Math.floor(totalSeconds / 60);
+            let secs = totalSeconds % 60;
+            document.getElementById("timer").textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            let percent = (totalSeconds / initialSeconds) * 100;
+            const pBar = document.getElementById("p-bar");
+            pBar.style.width = percent + "%";
+            if (percent <= 25) pBar.style.background = "#ef4444";
+            else if (percent <= 50) pBar.style.background = "#f59e0b";
+
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                finish();
+            }
+        }, 1000);
+    }
+
+    function renderPalette() {
+        const pal = document.getElementById("palette");
+        pal.innerHTML = "";
+        data.forEach((_, idx) => {
+            const dot = document.createElement("div");
+            dot.className = `q-dot ${idx === currentIndex ? 'active' : ''} ${userAns[idx] !== null ? 'done' : ''}`;
+            dot.textContent = idx + 1;
+            dot.onclick = () => loadQuestion(idx);
+            pal.appendChild(dot);
+        });
+    }
+
+    function loadQuestion(idx) {
+        currentIndex = idx;
+        document.getElementById("q-progress").textContent = `READING (${currentIndex + 1}/${data.length})`;
+        document.getElementById("q-text").textContent = data[currentIndex].q;
+
+        const ansList = document.getElementById("ans-list");
+        ansList.innerHTML = "";
+        data[currentIndex].a.forEach((opt, optIdx) => {
+            const item = document.createElement("div");
+            item.className = `opt-item ${userAns[currentIndex] === optIdx ? 'active' : ''}`;
+            item.innerHTML = `<span class="opt-num">${optIdx + 1}</span> <span>${opt}</span>`;
+            item.onclick = () => selectOption(optIdx);
+            ansList.appendChild(item);
+        });
+        renderPalette();
+    }
+
+    function selectOption(optIdx) {
+        userAns[currentIndex] = optIdx;
+        loadQuestion(currentIndex);
+    }
+
+    function prevQ() { if (currentIndex > 0) loadQuestion(currentIndex - 1); }
+    function nextQ() { if (currentIndex < data.length - 1) loadQuestion(currentIndex + 1); }
+
+    function finish() {
+        if (userAns.includes(null)) {
+            const confirmSubmit = confirm("မဖြေဆိုရသေးသော မေးခွန်းများ ရှိနေပါသည်။ တင်သွင်းရန် သေချာပါသလား?");
+            if (!confirmSubmit) return;
+        }
+        clearInterval(timerInterval);
+        
+        let correctCount = 0;
+        data.forEach((item, i) => { if (userAns[i] === item.c) correctCount++; });
+
+        const targetScore = correctCount * 10;
+        const timeUsedSec = initialSeconds - totalSeconds;
+        const usedMins = Math.floor(timeUsedSec / 60);
+        const usedSecs = timeUsedSec % 60;
+        const timeStr = `${usedMins.toString().padStart(2, '0')}m ${usedSecs.toString().padStart(2, '0')}s`;
+
+        document.getElementById("exam-ui").style.display = "none";
+        document.getElementById("result-screen").style.display = "block";
+        document.getElementById("res-name").textContent = studentName;
+        document.getElementById("time-taken").textContent = timeStr;
+        document.getElementById("acc-score").textContent = `${correctCount} / 10 (${correctCount * 10}%)`;
+
+        let currentDisplayScore = 0;
+        const scoreEl = document.getElementById("res-score");
+        
+        const counter = setInterval(() => {
+            if (currentDisplayScore >= targetScore) {
+                currentDisplayScore = targetScore;
+                clearInterval(counter);
+            }
+            scoreEl.textContent = `${currentDisplayScore}/100`;
+            currentDisplayScore += (targetScore > 0 ? 2 : 0);
+        }, 20);
+
+        const badge = document.getElementById("res-badge");
+        badge.classList.remove("stamp-animate", "pass", "fail");
+        setTimeout(() => {
+            if (targetScore >= 60) {
+                badge.classList.add("pass", "stamp-animate");
+                badge.textContent = "အောင်မြင်ပါသည် (PASS)";
+            } else {
+                badge.classList.add("fail", "stamp-animate");
+                badge.textContent = "ကျရှုံးပါသည် (FAIL)";
+            }
+        }, 100);
+    }
+
+    function showReview() {
+        document.getElementById("result-screen").style.display = "none";
+        c        const reviewContainer = document.getElementById("review-screen");
+        const reviewContent = document.getElementById("review-content");
+        reviewContent.innerHTML = "";
+
+        data.forEach((item, idx) => {
+            const userPick = userAns[idx];
+            const isCorrect = userPick === item.c;
+            const card = document.createElement("div");
+            card.className = "review-card";
+
+            let optsHTML = "";
+            item.a.forEach((opt, optIdx) => {
+                let optClass = "review-opt";
+                let badge = "";
+                if (optIdx === item.c) {
+                    optClass += " correct-ans";
+                    badge = `<span class="tag-badge tag-correct">အဖြေမှန်</span>`;
+                } else if (optIdx === userPick && !isCorrect) {
+                    optClass += " wrong-user-ans";
+                    badge = `<span class="tag-badge tag-wrong">သင့်အဖြေ</span>`;
+                }
+                optsHTML += `<div class="${optClass}"><span>${optIdx + 1}. ${opt}</span>${badge}</div>`;
+            });
+
+            card.innerHTML = `<div class="review-q-title">${item.q}</div><div>${optsHTML}</div>`;
+            reviewContent.appendChild(card);
+        });
+        reviewContainer.style.display = "block";
+    }
+
+    function closeReview() {
+        document.getElementById("review-screen").style.display = "none";
+        document.getElementById("result-screen").style.display = "block";
+    }
+</script>
+</body>
+</html>
+
